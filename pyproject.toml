@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bintel"
+version = "0.1.0"
+description = "Offline CLI for LOLBAS + GTFOBins. Ask 'what can this binary be abused for?' and get an answer in a terminal, not 8 browser tabs."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "pashasec" }]
+keywords = ["security", "soc", "blue-team", "red-team", "lolbas", "gtfobins", "lotl", "living-off-the-land", "incident-response", "dfir", "threat-hunting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "requests>=2.31.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+bintel = "bintel.cli:run"
+
+[project.urls]
+Homepage = "https://github.com/pashasec/bintel"
+Issues = "https://github.com/pashasec/bintel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bintel"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"bintel/data/builtin.json" = "bintel/data/builtin.json"
